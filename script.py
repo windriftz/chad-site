@@ -37,6 +37,7 @@ dist_assets_img_dir = dist_assets_dir.joinpath("img")
 dist_assets_js_dir = dist_assets_dir.joinpath("js")
 dist_assets_data_dir = dist_assets_dir.joinpath("data")
 dist_posts_dir = dist_dir.joinpath("posts")
+dist_about_dir = dist_dir.joinpath("about")
 
 # config
 author = "windriftz"
@@ -91,6 +92,7 @@ navbar = [
         "description": "stories about myself",
         "icon": "/assets/img/stolen/about.gif",
         "href": "/about",
+        "link_class": "about-link",
     },
     {
         "type": "link",
@@ -353,6 +355,23 @@ def build_post_rss(ctx):
         fg.rss_file(dist_posts_rss)
 
 
+def build_about_page():
+    about = frontmatter.load(src_dir.joinpath("about.md"))
+    md = Markdown()
+    html = md.convert(about.content)
+    fig_caption_html = md.convert(about.get("fig_caption"))
+    build_page(
+        dist_about_dir.joinpath("index.html"),
+        template_path="about.html",
+        context={
+            **base_render_ctx,
+            "about_html": html,
+            "fig_url": about.get("fig_url"),
+            "fig_caption_html": fig_caption_html,
+        },
+    )
+
+
 def build(args):
     process_posts_ctx = {"posts": [], "posts_map": {}, "images": []}
     process_posts(process_posts_ctx)
@@ -388,6 +407,8 @@ def build(args):
             "platforms": platforms,
         },
     )
+
+    build_about_page()
 
     build_page(
         dist_dir.joinpath("404.html"),

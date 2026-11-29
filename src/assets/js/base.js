@@ -38,5 +38,19 @@ function refreshDarkMode() {
     updateDarkMode(darkMode);
 }
 
-document.addEventListener("DOMContentLoaded", refreshDarkMode);
-refreshDarkMode();
+document.addEventListener("DOMContentLoaded", refreshDarkMode); // invoke again after content load to update switch text
+refreshDarkMode(); // immediately invoke this function to prevent background flicking effect
+
+function updateAboutLinks() {
+    // do nothing if it is homepage
+    if(window.location.pathname == "/") {
+        return;
+    }
+    const links = document.querySelectorAll(".about-link");
+    const encodedBackPath = encodeURIComponent(window.location.pathname + window.location.search);
+    for(const link of links) {
+        link.setAttribute("href", `/about?back=${encodedBackPath}`);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", updateAboutLinks);

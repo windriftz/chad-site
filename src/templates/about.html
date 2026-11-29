@@ -1,0 +1,29 @@
+{% import "macros.html" as macros with context %}
+
+{% extends "base.html" %}
+{% set main_class = "about" %}
+{% set page_title = "about" %}
+{% set enable_site_header = false %}
+
+{% block head %}
+<link rel="stylesheet" href="/assets/css/about.css">
+<script defer src="/assets/js/about.js"></script>
+{% endblock %}
+
+{% block main %}
+<div class="back">
+    <a id="back-link" class="link" href="/">
+        <img class="img" src="/assets/img/stolen/point-left.png">
+        <span id="back-link-text" class="text">back to homepage</span>
+    </a>
+</div>
+{{ macros.page_sub_header("about me") }}
+<div class="content">
+    <figure class="figure">
+        <img class="img" src="{{ fig_url }}">
+        <figcaption class="caption">{{ fig_caption_html }}</figcaption>
+    </figure>
+    {{ about_html }}
+</div>
+<hr>
+{% endblock %}

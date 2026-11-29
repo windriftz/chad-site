@@ -16,7 +16,7 @@
         {% for item in navbar_items %}
         <li class="item">
             {% if item.get("type") == "link" %}
-            <a href="{{ item.get('href') }}">{{ item.get("name") }}</a>
+            <a class="{{ item.get('link_class')}}" href="{{ item.get('href') }}">{{ item.get("name") }}</a>
             {% elif item.get("type") == "button" %}
             <a href="javascript:;" class="{{ item.get('text_class') }}" onclick="{{ item.get('onclick')}}">{{
                 item.get("name") }}</a>

@@ -24,7 +24,7 @@
             {% for item in navbar_items %}
             <li class="item">
                 {% if item.get("type") == "link" %}
-                <a class="link" href="{{ item.get('href') }}">
+                <a class="link {{ item.get('link_class') }}" href="{{ item.get('href') }}">
                     <div class="header">
                         <img class="icon" src="{{ item.get('icon') }}">
                         <span class="text">{{ item.get('name') }}</span>

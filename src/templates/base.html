@@ -21,7 +21,9 @@
             {{ macros.site_header() }}
             {% endif %}
             {% block main %}{% endblock %}
+            {% if enable_site_footer | default(true) %}
             {{ macros.site_footer() }}
+            {% endif %}
         </main>
     </div>
 </body>

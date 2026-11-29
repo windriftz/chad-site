@@ -1,0 +1,54 @@
+$fig-width: 10rem;
+
+html {
+    &.dark-mode {}
+
+    body .main.about {
+        .back .link {
+            text-decoration: none;
+
+            .img {
+                vertical-align: middle;
+            }
+
+            .text {
+                text-decoration: underline;
+            }
+        }
+
+        .content {
+            .figure {
+                float: left;
+                margin: 0;
+                margin-right: 2rem;
+                width: $fig-width;
+
+                .img {
+                    width: 100%;
+                }
+
+                .caption {
+                    font-size: 0.8rem;
+
+                    p {
+                        margin: 0;
+                    }
+                }
+            }
+        }
+
+        @media (max-width: 512px) {
+            .content {
+                .figure {
+                    float: none;
+                    width: 100%;
+                    text-align: center;
+
+                    .img {
+                        width: $fig-width;
+                    }
+                }
+            }
+        }
+    }
+}
