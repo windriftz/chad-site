@@ -17,6 +17,8 @@ html {
         }
 
         .content {
+            margin-bottom: 1rem;
+
             .figure {
                 float: left;
                 margin: 0;
@@ -25,6 +27,8 @@ html {
 
                 .img {
                     width: 100%;
+                    image-rendering: crisp-edges;
+                    image-rendering: pixelated;
                 }
 
                 .caption {
@@ -33,6 +37,18 @@ html {
                     p {
                         margin: 0;
                     }
+                }
+            }
+
+            .footer {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 0.5rem;
+
+                .blinkie {
+                    flex: 0 1 auto;
+                    min-width: 0;
                 }
             }
         }
@@ -45,7 +61,7 @@ html {
                     text-align: center;
 
                     .img {
-                        width: $fig-width;
+                        max-width: $fig-width;
                     }
                 }
             }

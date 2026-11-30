@@ -1,9 +1,19 @@
 ---
-fig_url: /assets/img/portrait.webp 
-fig_caption: 100 hours of working out [gigachad](https://en.wikipedia.org/wiki/Chad_(slang))
+fig_url: /assets/img/mascot.png
+fig_caption: handdrawn of my [lovey](https://dictionary.cambridge.org/dictionary/english/lovey) (comfort doll)
 ---
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eu nibh sit amet nibh fermentum rhoncus id vel lectus. Phasellus consectetur enim sit amet neque maximus convallis. Pellentesque et dignissim sem. Nullam id risus cursus, egestas lectus sit amet, sodales enim. Etiam ultrices neque lectus, ut tincidunt nunc fringilla sed. Suspendisse blandit tellus et commodo tempor. Vestibulum vel risus egestas, faucibus felis non, pretium quam. Maecenas gravida elit sed massa efficitur, sed aliquet tellus vestibulum.
+My name is Techid Janphaka (aka. windriftz). I am a former software engineer based in Thailand. My expertise is based on general web developments. I also interested in computing stuffs. Specifically, my interests recently shift towards system programming, network programming, and embedded system.
 
-Sed bibendum blandit urna, et mattis dui. Sed feugiat in arcu ac commodo. Fusce tincidunt lacus quis egestas scelerisque. Sed nibh magna, dapibus ac porttitor quis, sollicitudin in nunc. Aliquam eleifend leo justo, et varius dolor porttitor mollis. Proin scelerisque interdum risus non molestie. Nam non elementum ipsum, vel consequat ligula. Phasellus dapibus tellus aliquet, ornare odio et, egestas ante. Nullam vel odio eget magna cursus cursus quis a lorem. Morbi vestibulum nunc ut diam dapibus sollicitudin. Nam ultricies nisl ac sem tempor, vel cursus est porta.
+I am the owner of this website. I regularly write posts and update my website in my free time. I also spend my time learning, or doing experiment on my interested tech things.
 
-Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Etiam sit amet leo laoreet, dignissim sapien hendrerit, feugiat odio. Nullam vitae nulla quis libero rutrum pharetra quis nec urna. Vestibulum porta, ante eget porttitor placerat, ante lectus semper diam, eu maximus mauris ipsum sed orci. Mauris mattis malesuada erat at consectetur. Fusce vehicula libero sit amet nibh tempor, quis tristique metus bibendum. Pellentesque id gravida ligula. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut ornare est nisl, vel vehicula ante vestibulum a. Sed orci massa, elementum non arcu sed, vulputate cursus nunc. Duis nec blandit velit.
+### Here are some facts about me and my thoughts
+- I was born in 2000, guess my age.
+- I know three languages: Thai, English, and Chinese, ordered by proficiency.
+- I graduated in computer engineering with a bachelor's degree.
+- I used to work as software engineer for four years. I know some balls about coding and how software system work.
+- AI boosts my productivity, but cuts down my creativity.
+- I enjoy working out. I am currently working on calisthentics to maintain my overall body strength. I run sometimes, prefer running fast in a shorter period of time over long-distance running.
+- My top three games all have pixelated graphics: Minecraft, Terraria, and Stardew Valley.
+- I don't travel by myself regularly but recently have some thought about it.
+- I wish I could be good enough to teach. I hope that society doesn't lose interest in studying, especially among younger people.
+- I lose my spark pursuing lucrative IT enterprise job, and I wish I could contribute something better to society.
