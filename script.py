@@ -132,7 +132,7 @@ navbar = [
         "description": "toggle dark/light mode",
         "icon": "/assets/img/stolen/dark-mode.gif",
         "text_class": "dark-mode-switch-text",
-        "onclick": "toggleDarkMode()",
+        "onclick": "wd.common.toggleDarkMode()",
     },
 ]
 
