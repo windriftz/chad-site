@@ -4,7 +4,7 @@ import re
 import shutil
 import subprocess
 from contextlib import contextmanager
-from datetime import UTC, date, datetime
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import frontmatter
@@ -306,13 +306,16 @@ def process_posts(ctx):
 
         # process pub date
         pub_date = post.get("pub_date")
+        bkk_tz = timezone(timedelta(hours=7))
         if pub_date is None:
             created_ts = getattr(stat, "st_birthtime", stat.st_ctime)
-            pub_date = datetime.fromtimestamp(created_ts)
+            pub_date = datetime.fromtimestamp(created_ts, tz=bkk_tz)
             post["pub_date"] = pub_date
         elif isinstance(pub_date, date):
             post["pub_date"] = datetime.combine(
-                pub_date, datetime.min.time(), tzinfo=UTC
+                pub_date,
+                datetime.min.time(),
+                tzinfo=bkk_tz,
             )
         post["pub_date_fmt"] = pub_date.strftime("%b %d, %Y")
 
