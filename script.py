@@ -17,6 +17,7 @@ from marko import Markdown
 from marko.block import BlockElement
 from marko.helpers import MarkoExtension
 from marko.inline import Image, InlineElement, RawText
+from pygments.formatters import HtmlFormatter
 
 load_dotenv()
 
@@ -52,6 +53,9 @@ featured_post_slugs = [
 ]
 gh_username = "windriftz"
 gh_site_repo = "chad-site"
+post_code_light_style = "default"
+post_code_dark_style = "monokai"
+post_code_class = "highlight"
 platforms = [
     {
         "name": "github",
@@ -244,7 +248,7 @@ def process_posts(ctx):
     mk_ext = MarkoExtension(
         elements=[ImageWithJsonAttr], renderer_mixins=[CustomImageRendererMixin]
     )
-    md = Markdown(extensions=[mk_ext])
+    md = Markdown(extensions=["codehilite", mk_ext])
     for file in posts_dir.iterdir():
         stat = file.stat()
         post = frontmatter.load(file)
@@ -419,7 +423,19 @@ def build(args):
     with ensure_dir_and_open_file(dist_assets_data_dir.joinpath("images.json")) as file:
         file.write(json.dumps(process_posts_ctx.get("images")))
 
+    # css
     sass.compile(dirname=(assets_css_dir, dist_assets_css_dir))
+    with ensure_dir_and_open_file(dist_assets_css_dir.joinpath("code-light.css")) as f:
+        css = HtmlFormatter(style=post_code_light_style).get_style_defs(
+            f".{post_code_class}"
+        )
+        f.write(css)
+    with ensure_dir_and_open_file(dist_assets_css_dir.joinpath("code-dark.css")) as f:
+        css = HtmlFormatter(style=post_code_dark_style).get_style_defs(
+            f".{post_code_class}"
+        )
+        f.write(css)
+
     shutil.copytree(assets_img_dir, dist_assets_img_dir, dirs_exist_ok=True)
     shutil.copytree(assets_js_dir, dist_assets_js_dir, dirs_exist_ok=True)
 

@@ -1,5 +1,9 @@
 html {
-    &.dark-mode {}
+    &.dark-mode {
+        body .main.post .content .highlight pre {
+            border-color: #444;
+        }
+    }
 
     body .main.post {
         .title {
@@ -37,6 +41,12 @@ html {
                 figcaption {
                     font-size: 0.8rem;
                 }
+            }
+
+            .highlight pre {
+                padding: 0.5rem;
+                border: 1px solid #ccc;
+                border-radius: 2px;
             }
         }
     }

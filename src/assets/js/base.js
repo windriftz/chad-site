@@ -10,6 +10,8 @@ function getSavedDarkMode() {
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
+const updateDarkModeCallbacks = [];
+
 function updateDarkMode(darkMode) {
     const darkModeSwitchTexts = document.querySelectorAll(".dark-mode-switch-text");
     const docElement = document.documentElement;
@@ -24,6 +26,13 @@ function updateDarkMode(darkMode) {
             el.setHTMLUnsafe("dark");
         }
     }
+    for(const cb of updateDarkModeCallbacks) {
+        cb(darkMode);
+    }
+}
+
+function registerUpdateDarkModeCallback(callback) {
+    updateDarkModeCallbacks.push(callback);
 }
 
 function toggleDarkMode() {
