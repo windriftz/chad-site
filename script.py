@@ -23,6 +23,10 @@ load_dotenv()
 
 current_dir = Path(__file__).resolve().parent
 
+third_party_dir = current_dir.joinpath("third_party")
+tp_98css_dir = third_party_dir.joinpath("98.css")
+tp_98css_dist_dir = tp_98css_dir.joinpath("dist")
+
 src_dir = current_dir.joinpath("src")
 assets_dir = src_dir.joinpath("assets")
 assets_css_dir = assets_dir.joinpath("css")
@@ -379,7 +383,52 @@ def build_about_page():
     )
 
 
+def build_css():
+    # build 98.css
+    try:
+        subprocess.run(
+            ["npm", "install", "--no-save"],
+            cwd=tp_98css_dir,
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        result = subprocess.run(
+            ["npm", "run", "build"],
+            cwd=tp_98css_dir,
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        logger.info("build 98.css complete with returncode {}", result.returncode)
+    except subprocess.CalledProcessError as e:
+        logger.error("error building 98.css")
+        return e.returncode
+    shutil.copyfile(
+        tp_98css_dist_dir.joinpath("98.css"), tp_98css_dist_dir.joinpath("98.scss")
+    )
+
+    # build scss
+    sass.compile(dirname=(assets_css_dir, dist_assets_css_dir))
+
+    # build code highlight css
+    with ensure_dir_and_open_file(dist_assets_css_dir.joinpath("code-light.css")) as f:
+        css = HtmlFormatter(style=post_code_light_style).get_style_defs(
+            f".{post_code_class}"
+        )
+        f.write(css)
+    with ensure_dir_and_open_file(dist_assets_css_dir.joinpath("code-dark.css")) as f:
+        css = HtmlFormatter(style=post_code_dark_style).get_style_defs(
+            f".{post_code_class}"
+        )
+        f.write(css)
+
+
 def build(args):
+    if shutil.which("node") is None or shutil.which("npm") is None:
+        logger.error("node is required to build")
+        return
+
     process_posts_ctx = {"posts": [], "posts_map": {}, "images": []}
     process_posts(process_posts_ctx)
 
@@ -426,18 +475,7 @@ def build(args):
     with ensure_dir_and_open_file(dist_assets_data_dir.joinpath("images.json")) as file:
         file.write(json.dumps(process_posts_ctx.get("images")))
 
-    # css
-    sass.compile(dirname=(assets_css_dir, dist_assets_css_dir))
-    with ensure_dir_and_open_file(dist_assets_css_dir.joinpath("code-light.css")) as f:
-        css = HtmlFormatter(style=post_code_light_style).get_style_defs(
-            f".{post_code_class}"
-        )
-        f.write(css)
-    with ensure_dir_and_open_file(dist_assets_css_dir.joinpath("code-dark.css")) as f:
-        css = HtmlFormatter(style=post_code_dark_style).get_style_defs(
-            f".{post_code_class}"
-        )
-        f.write(css)
+    build_css()
 
     shutil.copytree(assets_img_dir, dist_assets_img_dir, dirs_exist_ok=True)
     shutil.copytree(assets_js_dir, dist_assets_js_dir, dirs_exist_ok=True)
