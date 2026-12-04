@@ -51,9 +51,9 @@ cf_page_proj = "chad-site"
 bmc_link = "https://buymeacoffee.com/windriftz"
 working_email = "windriftz.online@gmail.com"
 featured_post_slugs = [
-    "01-welcome-to-site",
-    "02-studying-traditional-chinese",
+    "04-rayong-worth-visiting-natural-places",
     "03-my-home-goldfish-pond",
+    "02-studying-traditional-chinese",
 ]
 gh_username = "windriftz"
 gh_site_repo = "chad-site"

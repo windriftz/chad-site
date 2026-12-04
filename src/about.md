@@ -14,6 +14,7 @@ I am the owner of this website. I regularly write posts and update my website in
 - AI boosts my productivity, but cuts down my creativity.
 - I enjoy working out. I am currently working on calisthentics to maintain my overall body strength. I run sometimes, prefer running fast in a shorter period of time over long-distance running.
 - My top three games all have pixelated graphics: Minecraft, Terraria, and Stardew Valley.
+- My favourite bands are Silly Fools, Linkin Park, Nirvana, Pearl Jam.
 - I don't travel by myself regularly but recently have some thought about it.
 - I wish I could be good enough to teach. I hope that society doesn't lose interest in studying, especially among younger people.
 - I lose my spark pursuing lucrative IT enterprise job, and I wish I could contribute something better to society.
