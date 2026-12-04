@@ -9,13 +9,14 @@ I have been living in Rayong for a long time since I am a child. It is the place
 
 ### Kayak at Rayong Botanical Garden
 
-### Walking trails at Khao Yaida
+### Walking trails at Khao Yai Da
 
 ### Enjoying waterfall at Khao Chamao
 
-### Walking trails at Khao Nang Yhong
+### Walking trails at Khao Nang Yong
 
-Rayong is the industrial province. Living in this place really give me insanity from having allergies, both from pollunated pumbling water and air. However, These natural places really give me temporary time to relax and refresh. For those who think about living in Rayong for a long period of time, I would like to suggest you to consider on this.
+
+Rayong is the industrial province. Living in this place really give me insanity from having allergies, both from pollunated pumbling water and air. However, These natural places really give me temporary time to relax and feel refreshed. For those who think about living in Rayong for a long period of time, I would like to suggest you to consider on this.
 
 Thank you for reading this. I hope you are enjoy the story of my connection to this place. FWIW, I hope this maybe helpful for you if you are planning to visit Rayong.
 
