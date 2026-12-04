@@ -49,6 +49,10 @@ html {
                 .blinkie {
                     flex: 0 1 auto;
                     min-width: 0;
+
+                    &.play-mc {
+                        cursor: pointer;
+                    }
                 }
             }
         }

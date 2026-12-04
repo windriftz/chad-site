@@ -13,12 +13,12 @@ html {
 
             color: white;
 
-            .container .main {
+            .container {
                 .win98 {
                     color: black;
                 }
 
-                a:not(.win98 *) {
+                .main a:not(.win98 *) {
                     color: cornflowerblue;
 
                     &:visited {
@@ -119,6 +119,53 @@ html {
 
                     &:not(&:disabled):active {
                         text-shadow: none;
+                    }
+                }
+            }
+
+            .popups {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100vh;
+                pointer-events: none;
+
+                .msgbox-holder {
+                    position: absolute;
+                    inset: 0;
+                    width: 100%;
+                    height: 100vh;
+                    height: 100svh;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    padding: 0.5rem;
+
+                    .msgbox {
+                        flex: 0 1 auto;
+                        min-width: 0;
+                        pointer-events: all;
+                        position: absolute;
+
+                        .title-bar {
+                            touch-action: none;
+                        }
+
+                        .window-body {
+                            margin: 1rem;
+
+                            .content {
+                                display: flex;
+                                gap: 1rem;
+                                align-items: flex-start;
+                            }
+                        }
+
+                        .buttons {
+                            display: flex;
+                            justify-content: center;
+                        }
                     }
                 }
             }
