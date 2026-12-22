@@ -1,5 +1,6 @@
 wd.home = (function () {
     let images = null
+    let prevRand = -1;
 
     async function rollCoverImage() {
         const coverImg = document.querySelector("#cover-img");
@@ -16,12 +17,22 @@ wd.home = (function () {
             readMore.classList.add("hidden");
             return;
         }
-        const rand = Math.floor(Math.random() * images.length)
+
+        let attempt = 0;
+        let rand = 0;
+        while (attempt < 10) {
+            rand = Math.floor(Math.random() * images.length)
+            if (rand != prevRand)
+                break;
+            attempt++;
+        }
+
         const image = images[rand]
         coverImg.setAttribute("src", image.url)
         title.setHTMLUnsafe(image.title ?? image.alt)
         readMore.classList.remove("hidden");
         readMore.setAttribute("href", image.page_url)
+        prevRand = rand;
     }
 
     rollCoverImage();
