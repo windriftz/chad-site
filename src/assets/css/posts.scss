@@ -68,6 +68,7 @@ html {
                     background-color: gray;
                     object-fit: cover;
                     height: 100%;
+                    width: 128px;
 
                     @media (max-width: 512px) {
                         display: none;

@@ -51,7 +51,7 @@ cf_page_proj = "chad-site"
 bmc_link = "https://buymeacoffee.com/windriftz"
 working_email = "windriftz.online@gmail.com"
 featured_post_slugs = [
-    "04-rayong-worth-visiting-natural-places",
+    "04-raising-my-betta",
     "03-my-home-goldfish-pond",
     "02-studying-traditional-chinese",
 ]
