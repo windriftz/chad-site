@@ -9,7 +9,7 @@ Thank you for dropping by.
 
 No matter how you discovered this website, I truly appreciate it.
 
-I created this website mainly to share my thoughts, works, and projects that I am working on. All contents on this website will not and never be using AI to mindlessly generating. I only use it as a chatbot assistant tool that is so-called a powerful search engine.
+I created this website mainly to share my stories, thoughts, works, and projects that I am working on. All contents on this website will not and never be using AI to mindlessly generating. I only use it as a chatbot assistant tool that is so-called a powerful search engine.
 
 I also started writing because I hope it will foster my writing skills. Recently, I feel that my writing skills are in peril, considering the quality of the prompts I entered into an AI chatbot, we actually think that it will understand what we want without caring much about grammar. Therefore, I hope this will be my recovery. I also use some tools such as [Grammarly](https://app.grammarly.com) to basically correct my writing afterwards.
 
