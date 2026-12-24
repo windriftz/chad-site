@@ -2,7 +2,7 @@ wd.home = (function () {
     let images = null
     let prevRand = -1;
 
-    async function rollCoverImage() {
+    async function rollCoverImage(isFirstLoading) {
         const coverImg = document.querySelector("#cover-img");
         const title = document.querySelector("#cover-img-title");
         const readMore = document.querySelector("#cover-img-read-more-link");
@@ -18,6 +18,10 @@ wd.home = (function () {
             return;
         }
 
+        if(!isFirstLoading && coverImg.getAttribute("data-status").includes("loading")) {
+          return;
+        }
+
         let attempt = 0;
         let rand = 0;
         while (attempt < 10) {
@@ -29,13 +33,20 @@ wd.home = (function () {
 
         const image = images[rand]
         coverImg.setAttribute("src", image.url)
+        coverImg.setAttribute("data-status", isFirstLoading ? "first-loading" : "loading")
+        try {
+            await coverImg.decode();
+            coverImg.setAttribute("data-status", "load")
+        } catch (err) {
+            coverImg.setAttribute("data-status", "error")
+        }
         title.setHTMLUnsafe(image.title ?? image.alt)
         readMore.classList.remove("hidden");
         readMore.setAttribute("href", image.page_url)
         prevRand = rand;
     }
 
-    rollCoverImage();
+    rollCoverImage(true)
 
     return {
         rollCoverImage,
